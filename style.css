@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+
+body {
+    background-color: #312e2b;
+    color: #fff;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden;
+}
+
+.game-container { padding: 20px; }
+
+.board-section { display: flex; flex-direction: column; gap: 10px; width: 560px; }
+
+.player-info { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; }
+.profile { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 40px; height: 40px; background: #262421; display: flex; justify-content: center; align-items: center; border-radius: 5px; font-size: 24px; }
+.player-name { font-size: 16px; font-weight: 700; color: #fff; }
+
+.timer {
+    background: #262421; padding: 10px 15px; border-radius: 5px;
+    font-size: 20px; font-weight: 700; font-family: monospace; color: #bababa;
+}
+.active-timer { background: #fff; color: #312e2b; }
+
+.board-wrapper { position: relative; width: 560px; height: 560px; }
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 70px);
+    grid-template-rows: repeat(8, 70px);
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.square {
+    width: 70px; height: 70px;
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+    cursor: pointer;
+}
+
+/* Chess.com Colors */
+.light { background-color: #ebecd0; color: #739552; }
+.dark { background-color: #739552; color: #ebecd0; }
+.selected { background-color: #f6f669 !important; }
+
+/* Piece Style */
+.piece {
+    font-size: 55px;
+    position: absolute;
+    z-index: 10;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    user-select: none;
+}
+
+/* Move Indicator Dots */
+.hint-dot {
+    position: absolute;
+    width: 30%; height: 30%;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Capture Circles */
+.hint-capture {
+    position: absolute;
+    width: 90%; height: 90%;
+    border: 7px solid rgba(0, 0, 0, 0.15);
+    border-radius: 50%;
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Center Shout Animations */
+#shout-container {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none; z-index: 100;
+}
+.shout-text { 
+    font-size: 50px; font-weight: 900; text-transform: uppercase; 
+    white-space: nowrap; text-shadow: 0px 5px 15px rgba(0,0,0,0.8); opacity: 0; 
+}
+.shout-good { color: #81b64c; animation: popUp 1.2s ease-out forwards; }
+.shout-great { color: #00f2fe; animation: popUp 1.5s ease-out forwards; }
+.shout-danger { color: #fa412d; animation: popUp 1.5s ease-out forwards; }
+
+@keyframes popUp {
+    0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+    20% { opacity: 1; transform: scale(1.1) translateY(0); }
+    80% { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(1.2) translateY(-20px); }
+}
+
+/* Modal */
+.modal { position: fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:1000;}
+.hidden { display: none !important; }
+.modal-content { background: #262421; padding: 40px; border-radius: 10px; text-align: center; }
+.modal-content h1 { color: #fff; margin-bottom: 10px; }
+.modal-content p { color: #bababa; margin-bottom: 20px; font-size: 18px; }
+.modal-content button { padding: 12px 24px; background: #81b64c; border: none; border-radius: 5px; color: white; font-weight: bold; font-size: 18px; cursor: pointer; }
+.modal-content button:hover { background: #a3d160; }

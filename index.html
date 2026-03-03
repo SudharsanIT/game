@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>சதுரங்க வேட்டை</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="board-section">
+        <div class="player-info">
+            <div class="profile">
+                <div class="avatar ai-avatar">🤖</div>
+                <span class="player-name">Stockfish Engine</span>
+            </div>
+            <div id="black-timer" class="timer">15:00</div>
+        </div>
+        
+        <div class="board-wrapper">
+            <div id="board"></div>
+            <div id="shout-container"></div>
+        </div>
+
+        <div class="player-info">
+            <div class="profile">
+                <div class="avatar player-avatar">👤</div>
+                <span class="player-name">You (Grandmaster)</span>
+            </div>
+            <div id="white-timer" class="timer active-timer">15:00</div>
+        </div>
+    </div>
+</div>
+
+<div id="game-over-modal" class="modal hidden">
+    <div class="modal-content">
+        <h1 id="winner-text">You Win!</h1>
+        <p id="reason-text">Checkmate</p>
+        <button onclick="location.reload()">Play Again</button>
+    </div>
+</div>
+
+<script src="server.js"></script>
+</body>
+</html>
